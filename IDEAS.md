@@ -27,7 +27,12 @@ thoughts go to **Parked** and get picked up later.
 
 ## Open topics (to discuss one by one)
 1. ~~Microcontroller choice~~ → decided: Pico 2
-2. **Drivetrain** ← discussing now (leaning 2-motor, parts on hand: 2 motors + 1 servo): keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
+2. **Drivetrain** ← discussing now. User's idea: **car-style** — rear wheels driven through a
+   differential, **servo steering in front** (like a real car / RC car). Parts on hand: 2 motors
+   + 1 servo. Sub-question: 1 motor + mechanical diff vs 2 rear motors (electronic diff).
+   Catch: can't turn on the spot (V1's Unstuck spins in place; 3.2 m arena). Idea: try a car
+   motion model in V1's simulator first and compare bench races before building.
+   Was: keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
 3. Power details (cell type, motor voltage, BMS, clean Pi shutdown without the UPS HAT).
 
 ## Parked (came up, discuss later)
