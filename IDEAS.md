@@ -6,6 +6,9 @@ thoughts go to **Parked** and get picked up later.
 ## Decided
 - **MCU: Raspberry Pi Pico 2 (RP2350)** (2026-12-07), on female headers, flashed from the Pi over
   SWD (+ RUN pin for reset). Does PWM, encoders (PIO), e-stop, battery watch.
+- **Drivetrain: car-style** (2026-12-07): **2 rear motors** (one per wheel, electronic diff on the
+  Pico 2) + **servo steering in front**. Uses the 2 motors + servo on hand. To check later in V1's
+  simulator with a car motion model (can't turn on the spot; Unstuck needs a new manoeuvre).
 
 ## Leaning towards (liked, not final)
 - **Microcontroller next to the Pi** for the real-time stuff (PWM, encoders, e-stop, battery
@@ -27,14 +30,11 @@ thoughts go to **Parked** and get picked up later.
 
 ## Open topics (to discuss one by one)
 1. ~~Microcontroller choice~~ → decided: Pico 2
-2. **Drivetrain** ← discussing now. User's idea: **car-style** — rear wheels driven through a
-   differential, **servo steering in front** (like a real car / RC car). Parts on hand: 2 motors
-   + 1 servo. Sub-question: 1 motor + mechanical diff vs 2 rear motors (electronic diff).
-   Catch: can't turn on the spot (V1's Unstuck spins in place; 3.2 m arena). Idea: try a car
-   motion model in V1's simulator first and compare bench races before building.
-   Was: keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
-3. Power details (cell type, motor voltage, BMS, clean Pi shutdown without the UPS HAT).
+2. ~~Drivetrain~~ → decided: car-style, 2 rear motors + servo
+3. **Power details** ← next: (cell type, motor voltage, BMS, clean Pi shutdown without the UPS HAT).
 
 ## Parked (came up, discuss later)
 - **Omni / kiwi drive** — appeals because it's cool, not for race reasons. Maybe a side build
   or a later version; not V2's main drivetrain for now.
+- **Printed mechanical differential** — sounds fun; earlier tries were wobbly. A side project,
+  not on the robot for now.
