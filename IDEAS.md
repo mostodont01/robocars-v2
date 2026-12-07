@@ -27,8 +27,9 @@ thoughts go to **Parked** and get picked up later.
 
 ## Open topics (to discuss one by one)
 1. ~~Microcontroller choice~~ → decided: Pico 2
-2. **Drivetrain** ← discussing now: keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
+2. **Drivetrain** ← discussing now (leaning 2-motor, parts on hand: 2 motors + 1 servo): keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
 3. Power details (cell type, motor voltage, BMS, clean Pi shutdown without the UPS HAT).
 
 ## Parked (came up, discuss later)
-- (empty)
+- **Omni / kiwi drive** — appeals because it's cool, not for race reasons. Maybe a side build
+  or a later version; not V2's main drivetrain for now.
