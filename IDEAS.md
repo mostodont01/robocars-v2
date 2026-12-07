@@ -6,9 +6,12 @@ thoughts go to **Parked** and get picked up later.
 ## Decided
 - **MCU: Raspberry Pi Pico 2 (RP2350)** (2026-12-07), on female headers, flashed from the Pi over
   SWD (+ RUN pin for reset). Does PWM, encoders (PIO), e-stop, battery watch.
-- **Drivetrain: car-style** (2026-12-07): **2 rear motors** (one per wheel, electronic diff on the
-  Pico 2) + **servo steering in front**. Uses the 2 motors + servo on hand. To check later in V1's
-  simulator with a car motion model (can't turn on the spot; Unstuck needs a new manoeuvre).
+- **Drivetrain: diff-drive** (changed 2026-12-07, was car-style with servo steering): **2 driven
+  rear wheels** (own motor + encoder each, steering by speed difference, like V1) + **2 passive
+  omni wheels in front** (just support; roll forward, slide sideways when turning). Keeps V1's
+  motion model, simulator, NN and spin-on-the-spot Unstuck. Alternative: 2 ball casters.
+  4 contact points on a floor with seams → front omni wheels on a **pivoting front axle**
+  (rocker, like a truck) so all wheels stay down. The servo is not needed.
 - **Power: 4S on the board** (2026-12-07): V1's **4× 18650 in series** (~14.8 V, 12–16.8 V),
   balancing BMS, **USB-C PD charging** (charger module, needs a 20 V PD charger / power bank),
   motors straight from the pack (PWM capped, voltage compensation), **5 V 5 A buck** for the Pi 5.
@@ -52,7 +55,7 @@ thoughts go to **Parked** and get picked up later.
 
 ## Open topics (to discuss one by one)
 1. ~~Microcontroller choice~~ → decided: Pico 2
-2. ~~Drivetrain~~ → decided: car-style, 2 rear motors + servo
+2. ~~Drivetrain~~ → decided: diff-drive, 2 rear motors + 2 passive omni wheels in front
 3. ~~Power~~ → decided: 4S on the board, USB-C PD charging
 
 ## Ideas for the Pico 2 firmware
@@ -65,10 +68,10 @@ thoughts go to **Parked** and get picked up later.
 5. ~~Sensors~~ → keep C1 LiDAR + BMI160
 6. ~~Control panel~~ → physical buttons + colour display (see Decided)
 7. **Body / mechanics** ← discussing. Rules (from V1): max **180 × 280 mm at all times**
-   (turned front wheels must stay inside!), min 80 mm tall, LiDAR scan plane below 80 mm and
+   , min 80 mm tall, LiDAR scan plane below 80 mm and
    clear 360°, soft/rounded front, power switch easy to reach. Sub-topics, one at a time:
    - 7a **Layout** (what sits where) ← now
-   - 7b Steering (servo, linkage, Ackermann, turning radius)
+   - 7b Front support: omni wheels on a pivoting axle (vs balls)
    - 7c Rear drive + wheels / tyres (grip)
    - 7d Shell / looks / bumpers, assembly
 8. Software (VL graph, car motion model)
