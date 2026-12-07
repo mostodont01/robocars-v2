@@ -7,6 +7,16 @@ thoughts go to **Parked** and get picked up later.
 - **Microcontroller next to the Pi** for the real-time stuff (PWM, encoders, e-stop, battery
   watch, motors stop by themselves if the Pi dies). Pi sends speeds over UART. *Which* chip is
   open: Pico, ESP32, Arduino. Wish: **swappable, not soldered** (socket / headers).
+  - Arduino (ATmega) **out**: weak at reading 2 quadrature encoders, reliability matters.
+  - Wireless not needed on the MCU.
+  - Mounting: **female pin headers** on the board, the dev board plugs in (no soldering the MCU,
+    easy swap). The user is fine soldering the rest of the board.
+  - Flashing **from the Pi over SSH**, ideally through pins (no USB cable): Pico = SWD (2 GPIOs,
+    openocd on the Pi) + RUN pin for reset; ESP32 = UART + EN/GPIO0 (esptool).
+  - Candidate: **Pico 2 (RP2350)** — PIO encoders, SWD from the Pi; ESP32's ADC is worse for
+    battery measurement.
+- **NullGhost light is driven by the Pi**, not the MCU (colours from position, speed etc. —
+  the Pi has that data).
 - **Simpler power:** 4 cells in series + BMS, MOSFET motor driver straight from the pack, 5 V 5 A
   buck for the Pi 5. Drops the UPS HAT, the boost and the L298N.
 - **PCB:** Claude designs it (it's a real robot); the user may want to learn KiCad along the way.
