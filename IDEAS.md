@@ -70,7 +70,7 @@ thoughts go to **Parked** and get picked up later.
 7. **Body / mechanics** ← discussing. Rules (from V1): max **180 × 280 mm at all times**
    , min 80 mm tall, LiDAR scan plane below 80 mm and
    clear 360°, soft/rounded front, power switch easy to reach. Sub-topics, one at a time:
-   - 7a **Layout** ← now. User's version (2026-12-07): **control panel at the back** with the PCB
+   - 7a ~~Layout~~ → decided (sketch level). User's version (2026-12-07): **control panel at the back** with the PCB
      under it; **4×18650 under the LiDAR** (middle); **Pi 5 + motor drivers between the rear
      wheels / motors** (robot can be wider than V1); **front light** → smaller suspension, weight
      on the driven wheels. To check in HexCAD: room between the L-shaped motors for the Pi
@@ -80,7 +80,7 @@ thoughts go to **Parked** and get picked up later.
      it), the axle **pivots in the middle** and **2 springs** (user's own, or LEGO Technic shock
      absorbers) keep it level and soak up seams. Suspension only in front. Keep it fairly stiff:
      a bouncy front tilts the LiDAR and the scans.
-   - 7c Rear drive + wheels / tyres (grip)
+   - 7c **Rear drive + wheels / tyres (grip)** ← next
    - 7d Shell / looks / bumpers, assembly
 8. Software (VL graph, car motion model)
 
@@ -89,3 +89,4 @@ thoughts go to **Parked** and get picked up later.
   or a later version; not V2's main drivetrain for now.
 - **Printed mechanical differential** — sounds fun; earlier tries were wobbly. A side project,
   not on the robot for now.
+- **Rules for V2's competition**: same as V1 (180 × 280, scan plane < 80 mm)? Not known yet.
