@@ -23,6 +23,14 @@ thoughts go to **Parked** and get picked up later.
   heading drift is corrected by LiDAR localization, no magnetometer needed (motors would disturb
   it anyway), so a fusion IMU (BNO085 etc.) buys nothing. On the board on headers, near the rear
   axle centre, flat and rigid. Car-style makes the gyro *more* useful (wheels slip in turns).
+  User: the NN might be trained to work without the IMU, but keep it for safety.
+- **Control panel: physical buttons + a colour display filling the rest** (Claude's pick,
+  2026-12-07; user's option 2). **5 buttons: up / down / left / right + start (= OK)**, the
+  **emergency switch stays physical**. Display ~2.0–2.4" IPS TFT (ST7789, 240×320, SPI, on
+  headers), driven by the Pi: menu (start position, modes), battery, state, errors, maybe a mini
+  LiDAR map. Replaces the 4 position LEDs. Touch-only (user's option 1) rejected: start and stop
+  must work blind and with a bump while lifting the robot; touch + a moving robot = accidental
+  taps.
 
 ## Leaning towards (liked, not final)
 - **Microcontroller next to the Pi** for the real-time stuff (PWM, encoders, e-stop, battery
@@ -55,9 +63,7 @@ thoughts go to **Parked** and get picked up later.
 
 4. ~~Motor driver~~ → 2× Pololu DRV8874
 5. ~~Sensors~~ → keep C1 LiDAR + BMI160
-6. **Control panel** ← discussing: keep V1's panel (start + cycle LED-ring buttons, 4 position
-   LEDs, stop switch). Add a **display**? Suggestion: 1.3" OLED (SH1106, 128×64, I²C, ~100 Kč,
-   on headers) driven by the Pi: battery, state, selected start, errors — no phone needed.
+6. ~~Control panel~~ → physical buttons + colour display (see Decided)
 7. Body / mechanics around the board
 8. Software (VL graph, car motion model)
 
