@@ -31,7 +31,16 @@ thoughts go to **Parked** and get picked up later.
 ## Open topics (to discuss one by one)
 1. ~~Microcontroller choice~~ → decided: Pico 2
 2. ~~Drivetrain~~ → decided: car-style, 2 rear motors + servo
-3. **Power details** ← next: (cell type, motor voltage, BMS, clean Pi shutdown without the UPS HAT).
+3. **Power** ← discussing. Keep V1's **4× 18650**. USB-C charging wanted. Leaning **B: 4S on the
+   board** (~14.8 V, balancing BMS, USB-C PD charger module needing a 20 V PD charger, motors
+   straight from the pack, 5 V 5 A buck for the Pi). Alternative: 1S parallel on the board
+   (like the X1202, but needs boosts for both the Pi and the motors).
+
+## Ideas for the Pico 2 firmware
+- **Battery voltage compensation** (user's idea, 2026-12-07): the Pico measures the pack (divider
+  → ADC) all the time and scales PWM so the motors get the same *volts*, not the same %:
+  `duty = wanted_volts / pack_volts` (e.g. 12 V wanted: 71 % at 16.8 V full, 92 % at 13 V).
+  Also caps the 12 V motors on a full 4S pack. Pairs with a wheel-speed loop on the encoders.
 
 ## Parked (came up, discuss later)
 - **Omni / kiwi drive** — appeals because it's cool, not for race reasons. Maybe a side build
