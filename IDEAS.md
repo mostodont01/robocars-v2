@@ -64,7 +64,13 @@ thoughts go to **Parked** and get picked up later.
 4. ~~Motor driver~~ → 2× Pololu DRV8874
 5. ~~Sensors~~ → keep C1 LiDAR + BMI160
 6. ~~Control panel~~ → physical buttons + colour display (see Decided)
-7. Body / mechanics around the board
+7. **Body / mechanics** ← discussing. Rules (from V1): max **180 × 280 mm at all times**
+   (turned front wheels must stay inside!), min 80 mm tall, LiDAR scan plane below 80 mm and
+   clear 360°, soft/rounded front, power switch easy to reach. Sub-topics, one at a time:
+   - 7a **Layout** (what sits where) ← now
+   - 7b Steering (servo, linkage, Ackermann, turning radius)
+   - 7c Rear drive + wheels / tyres (grip)
+   - 7d Shell / looks / bumpers, assembly
 8. Software (VL graph, car motion model)
 
 ## Parked (came up, discuss later)
