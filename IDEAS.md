@@ -70,7 +70,11 @@ thoughts go to **Parked** and get picked up later.
 7. **Body / mechanics** ← discussing. Rules (from V1): max **180 × 280 mm at all times**
    , min 80 mm tall, LiDAR scan plane below 80 mm and
    clear 360°, soft/rounded front, power switch easy to reach. Sub-topics, one at a time:
-   - 7a **Layout** (what sits where) ← now
+   - 7a **Layout** ← now. User's version (2026-12-07): **control panel at the back** with the PCB
+     under it; **4×18650 under the LiDAR** (middle); **Pi 5 + motor drivers between the rear
+     wheels / motors** (robot can be wider than V1); **front light** → smaller suspension, weight
+     on the driven wheels. To check in HexCAD: room between the L-shaped motors for the Pi
+     (85 × 56) + drivers, Pi cooler airflow under the panel, height under the scan plane.
    - 7b ~~Front support~~ → front omni wheels on **one beam axle** (each wheel spins freely on
      it), the axle **pivots in the middle** and **2 springs** (user's own, or LEGO Technic shock
      absorbers) keep it level and soak up seams. Suspension only in front. Keep it fairly stiff:
