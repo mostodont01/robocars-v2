@@ -71,7 +71,10 @@ thoughts go to **Parked** and get picked up later.
    , min 80 mm tall, LiDAR scan plane below 80 mm and
    clear 360°, soft/rounded front, power switch easy to reach. Sub-topics, one at a time:
    - 7a **Layout** (what sits where) ← now
-   - 7b Front support: omni wheels on a pivoting axle (vs balls)
+   - 7b ~~Front support~~ → front omni wheels on **one beam axle** (each wheel spins freely on
+     it), the axle **pivots in the middle** and **2 springs** (user's own, or LEGO Technic shock
+     absorbers) keep it level and soak up seams. Suspension only in front. Keep it fairly stiff:
+     a bouncy front tilts the LiDAR and the scans.
    - 7c Rear drive + wheels / tyres (grip)
    - 7d Shell / looks / bumpers, assembly
 8. Software (VL graph, car motion model)
