@@ -3,6 +3,10 @@
 A place to drop ideas as they come. Not a full plan. We discuss one topic at a time; side
 thoughts go to **Parked** and get picked up later.
 
+## Decided
+- **MCU: Raspberry Pi Pico 2 (RP2350)** (2026-12-07), on female headers, flashed from the Pi over
+  SWD (+ RUN pin for reset). Does PWM, encoders (PIO), e-stop, battery watch.
+
 ## Leaning towards (liked, not final)
 - **Microcontroller next to the Pi** for the real-time stuff (PWM, encoders, e-stop, battery
   watch, motors stop by themselves if the Pi dies). Pi sends speeds over UART. *Which* chip is
@@ -22,8 +26,8 @@ thoughts go to **Parked** and get picked up later.
 - **PCB:** Claude designs it (it's a real robot); the user may want to learn KiCad along the way.
 
 ## Open topics (to discuss one by one)
-1. **Microcontroller choice** ← discussing now (2026-12-07)
-2. **Drivetrain:** keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
+1. ~~Microcontroller choice~~ → decided: Pico 2
+2. **Drivetrain** ← discussing now: keep diff-drive + caster, or omni / mecanum (4 motors instead of 2)?
 3. Power details (cell type, motor voltage, BMS, clean Pi shutdown without the UPS HAT).
 
 ## Parked (came up, discuss later)
