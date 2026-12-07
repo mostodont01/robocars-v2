@@ -13,6 +13,16 @@ thoughts go to **Parked** and get picked up later.
   balancing BMS, **USB-C PD charging** (charger module, needs a 20 V PD charger / power bank),
   motors straight from the pack (PWM capped, voltage compensation), **5 V 5 A buck** for the Pi 5.
   No UPS HAT, no boost, no L298N. Pico 2 watches the pack and asks the Pi to shut down.
+- **Motor driver: 2× Pololu DRV8874 carrier** (Claude's pick, 2026-12-07): one small module per
+  motor, plugged into female headers (swappable, no SMD). 4.5–37 V, 2.1 A continuous / 6 A peak,
+  adjustable current limit (handles the 3.5 A stall safely), current-sense output (IPROPI) →
+  Pico 2 ADC for stall detection. PWM + direction from the Pico. Ruled out: L298N (~2 V loss,
+  hot), TB6612 (max 13.5 V, too low for 4S), BTS7960 (huge, overkill). Pololu sold at
+  botland.cz (where V1's boost came from); price to check.
+- **Sensors: keep the C1 LiDAR and the BMI160 IMU** (2026-12-07). The BMI160's gyro is plenty:
+  heading drift is corrected by LiDAR localization, no magnetometer needed (motors would disturb
+  it anyway), so a fusion IMU (BNO085 etc.) buys nothing. On the board on headers, near the rear
+  axle centre, flat and rigid. Car-style makes the gyro *more* useful (wheels slip in turns).
 
 ## Leaning towards (liked, not final)
 - **Microcontroller next to the Pi** for the real-time stuff (PWM, encoders, e-stop, battery
@@ -43,9 +53,11 @@ thoughts go to **Parked** and get picked up later.
   `duty = wanted_volts / pack_volts` (e.g. 12 V wanted: 71 % at 16.8 V full, 92 % at 13 V).
   Also caps the 12 V motors on a full 4S pack. Pairs with a wheel-speed loop on the encoders.
 
-4. Motor driver (for 12 V / 3.5 A stall motors on 4S) — suggested next
-5. Sensors (C1 LiDAR stays; IMU, anything new?)
-6. Control panel + LEDs
+4. ~~Motor driver~~ → 2× Pololu DRV8874
+5. ~~Sensors~~ → keep C1 LiDAR + BMI160
+6. **Control panel** ← discussing: keep V1's panel (start + cycle LED-ring buttons, 4 position
+   LEDs, stop switch). Add a **display**? Suggestion: 1.3" OLED (SH1106, 128×64, I²C, ~100 Kč,
+   on headers) driven by the Pi: battery, state, selected start, errors — no phone needed.
 7. Body / mechanics around the board
 8. Software (VL graph, car motion model)
 
