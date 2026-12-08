@@ -108,3 +108,6 @@ thoughts go to **Parked** and get picked up later.
   a ~45 mm gap). Raspberry Pi publishes the CM5 IO board's KiCad design as a starting point.
   Likely needs a 4-layer board. The Pico 2 could also become a bare RP2350 chip on the board.
   Open: is SOČ happening, when are its deadlines, what does the written part need.
+- **Two PCB versions** (user, 2026-12-08): a **module version** (Pi 5, Pico 2 board, module
+  drivers/charger; order bare, hand-solder) and a **SOČ version** (ordered assembled, bare chips:
+  CM5, RP2350, DRV8874...). Same pin plan for both: `electronics/PINPLAN.md`. Module version first.
