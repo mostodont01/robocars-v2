@@ -129,7 +129,10 @@ RX ← Pi TX14, MOTOCTL. Exact pin order: from Slamtec's C1 datasheet before the
 - C1 pin order and what MOTOCTL does (Slamtec datasheet).
 - Exact module picks: PD 4S charger module, 4S BMS board, small 5 V regulator, 5 V 5 A buck with
   an EN pin (LaskaKit / botland / AliExpress).
-- Pi 5 fed through the 5 V pins: it can't ask a USB-C PD supply for 5 A, so set
+- Pi 5 power: D36V50F5 -> screw terminal J2 -> short USB-C pigtail into the Pi (not back-fed
+  through header pins 2/4; the ribbon can't carry 5 A). The Pi can't ask it for 5 A over PD, so set
   `PSU_MAX_CURRENT=5000` in its EEPROM config.
+- **PCB v0 (module version) is modelled and autorouted:** `electronics/pcb/` (README there,
+  incl. the footprints to check against the real parts).
 - SOČ version: CM5 connector parts, RP2350 minimal circuit (Raspberry Pi's "hardware design with
   RP2350" guide), charger + BMS ICs — all from JLC's library.

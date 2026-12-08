@@ -1,0 +1,22 @@
+(footprint "RPi5_Standoffs"
+  (version 20240108)
+  (generator "robocars_v2_gen")
+  (layer "F.Cu")
+  (descr "Raspberry Pi 5 on 11 mm M2.5 standoffs (board outline on Fab; low parts may sit under it)")
+  (attr through_hole)
+  (property "Reference" "REF**" (at -45.5 -29.5 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+  (property "Value" "RPi5_Standoffs" (at -45.5 29.5 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+
+  (fp_rect (start -45.5 -28.0) (end 42.5 28.0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+  (fp_rect (start 35.8 -27.7) (end 42.2 -21.3) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+  (fp_circle (center 39 -24.5) (end 42.2 -24.5) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+  (fp_circle (center -19 -24.5) (end -15.8 -24.5) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+  (fp_circle (center 39 24.5) (end 42.2 24.5) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+  (fp_circle (center -19 24.5) (end -15.8 24.5) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+
+  (pad "" np_thru_hole circle (at 39 -24.5) (size 2.75 2.75) (drill 2.75) (layers "*.Cu" "*.Mask"))
+  (pad "" np_thru_hole circle (at -19 -24.5) (size 2.75 2.75) (drill 2.75) (layers "*.Cu" "*.Mask"))
+  (pad "" np_thru_hole circle (at 39 24.5) (size 2.75 2.75) (drill 2.75) (layers "*.Cu" "*.Mask"))
+  (pad "" np_thru_hole circle (at -19 24.5) (size 2.75 2.75) (drill 2.75) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/3d/rpi5_on_standoffs.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)
