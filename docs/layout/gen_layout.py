@@ -260,6 +260,12 @@ tx(oxR - 20, yy + 30, f"centre of mass ≈ {cg:.0f} mm from the front", "b", "st
 tx(oxR - 20, yy + 52, f"on the driven wheels ≈ {rear_share*100:.0f} %, front ≈ {(1-rear_share)*100:.0f} %", "b", "start")
 tx(oxR - 20, yy + 74, "→ most weight on the driven wheels = grip;", "s", "start")
 tx(oxR - 20, yy + 92, "   light front = small springs", "s", "start")
+# main PCB = robot floor (battery holders on it), bottom layer view
+FLOOR_Y0 = CELLS_Y0 - 16
+rect(oxA, oyA, OMNI_W + 3, FLOOR_Y0, W - 2 * (OMNI_W + 3), L - 4 - FLOOR_Y0, "floorpcb", 6)
+X, Y = P(oxA, oyA, MID, L + 10)
+tx(X, Y + 10, f"green dashes: main PCB = floor ≈ {W - 2*(OMNI_W + 3):.0f} × {L - 4 - FLOOR_Y0:.0f}", "fp")
+
 # CG marker on both top views
 for ox in (oxA, oxB):
     X, Y = P(ox, oyA, MID, cg)
@@ -367,6 +373,8 @@ style = """
 .usb{fill:#ccc;stroke:#666}
 .cooler{fill:#5d6670;stroke:#333}
 .post{fill:#999}
+.floorpcb{fill:none;stroke:#1d6a3a;stroke-width:2.5;stroke-dasharray:10 5}
+.fp{font-size:12px;font-weight:bold;fill:#1d6a3a}
 .bridge{fill:#ccd3db;stroke:#667;stroke-width:1.2}
 .postc{fill:#999;stroke:#555}
 .usbc{fill:#222}

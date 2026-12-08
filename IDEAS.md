@@ -111,3 +111,7 @@ thoughts go to **Parked** and get picked up later.
 - **Two PCB versions** (user, 2026-12-08): a **module version** (Pi 5, Pico 2 board, module
   drivers/charger; order bare, hand-solder) and a **SOČ version** (ordered assembled, bare chips:
   CM5, RP2350, DRV8874...). Same pin plan for both: `electronics/PINPLAN.md`. Module version first.
+- **Battery on the main board** (2026-12-08): 18650 holders soldered on the board, board = the
+  robot's floor (~134 × 226 mm). **Motor stall protection**: driver current limit ~3.5 A + Pico
+  cuts a stalled motor after ~0.5–1 s. Motor connectors may be desoldered and replaced (not the
+  motor boards).

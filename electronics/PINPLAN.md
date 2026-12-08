@@ -16,8 +16,9 @@ version comes first: every part can be bought now, and it proves this plan.
 
 **Off the board (decided 2026-12-08):** both motors, the control panel (own small board, ribbon
 cable), the LiDAR (its own UART cable, no USB adapter). Everything else is on the main board.
-**Battery:** holders on the board (board = robot floor) or a short cable — decided at layout,
-same nets either way.
+**Battery: on the board** (2026-12-08): 4 through-hole 18650 holders (Keystone 1042 type,
+~77 × 21 mm each) soldered on the main board, which becomes the **robot's floor** (~134 × 226 mm,
+see `docs/layout/layout.svg`). The BMS balance wires become traces.
 
 ## Block diagram
 
@@ -97,8 +98,12 @@ why.
 ## Connectors off the board
 
 **Motor L / R — PH2.0, 6 pins** (the motors' own cables): M1, M2 (driver outputs), VCC (3.3 V),
-A, B, GND. PH2.0 contacts are rated ~2 A, under the 3.5 A stall: **set the DRV8874 current limit
-to ~2 A** (also protects the motors).
+A, B, GND. PH2.0 contacts are rated ~2 A continuous, the motors stall at 3.5 A. The user can
+desolder the motor boards' connectors (not the boards: the encoders would move), so a bigger
+connector or soldered wires are possible. Short peaks above the rating are fine; long stalls are
+not. **Stall protection, two layers:** DRV8874 hardware current limit at ~3.5 A (chops instead of
+burning), and the Pico cuts a motor that draws high current (IPROPI) while its encoder says
+it isn't turning for ~0.5–1 s, then tells the Pi (V1's Unstuck takes over).
 
 **LiDAR — XH2.54, 5 pins** (the C1's own connector): 5 V (switched), GND, TX → Pi RX15,
 RX ← Pi TX14, MOTOCTL. Exact pin order: from Slamtec's C1 datasheet before the layout.
