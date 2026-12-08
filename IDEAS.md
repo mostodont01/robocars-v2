@@ -94,3 +94,11 @@ thoughts go to **Parked** and get picked up later.
 - **Printed mechanical differential** — sounds fun; earlier tries were wobbly. A side project,
   not on the robot for now.
 - **Rules for V2's competition**: same as V1 (180 × 280, scan plane < 80 mm)? Not known yet.
+- **SOČ on RoboCars V2** (2026-12-08, from another chat): school or the university could pay for
+  most of the robot (not the LiDAR). With a budget, the board could be **ordered assembled**,
+  and the Pi could go *on* the board as a **Raspberry Pi Compute Module 5** (55 × 40 mm, plugs
+  into 2 fine-pitch connectors that JLC solders; the bare BCM2712 chip isn't sold to
+  individuals). Would solve the "Pi doesn't fit between the motors" problem (CM5 is 40 mm wide vs
+  a ~45 mm gap). Raspberry Pi publishes the CM5 IO board's KiCad design as a starting point.
+  Likely needs a 4-layer board. The Pico 2 could also become a bare RP2350 chip on the board.
+  Open: is SOČ happening, when are its deadlines, what does the written part need.
