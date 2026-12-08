@@ -35,6 +35,12 @@ thoughts go to **Parked** and get picked up later.
   must work blind and with a bump while lifting the robot; touch + a moving robot = accidental
   taps.
 
+- **Only these are wired off the main board** (user, 2026-12-08): **both motors** (their own
+  6-pin PH2.0 cables: M1, M2, VCC, A, B, GND; the motors' little boards stay as they are), the
+  **control panel** (own small panel board, linked by a ribbon/flex or Dupont cable), and the
+  **LiDAR straight to the board** with its own UART connector (no USB adapter). Everything else
+  sits on the main board (Pico 2, drivers, IMU, power, charger port...).
+
 ## Leaning towards (liked, not final)
 - **Microcontroller next to the Pi** for the real-time stuff (PWM, encoders, e-stop, battery
   watch, motors stop by themselves if the Pi dies). Pi sends speeds over UART. *Which* chip is
