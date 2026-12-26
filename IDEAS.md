@@ -115,3 +115,13 @@ thoughts go to **Parked** and get picked up later.
   robot's floor (~134 × 226 mm). **Motor stall protection**: driver current limit ~3.5 A + Pico
   cuts a stalled motor after ~0.5–1 s. Motor connectors may be desoldered and replaced (not the
   motor boards).
+- **Power lessons from V1** (2026-12-26, from planning V1's 3S LiPo rework):
+  - Motors straight from the pack, no boost: V1's boost from one cell level (3.7 -> 15 V) sagged
+    to ~9 V under load. Fits V2's 4S plan; the software caps the 12 V motors.
+  - If a regulated motor supply is ever wanted: a boost can't absorb braking energy, so the
+    motor driver needs plenty of voltage headroom (e.g. a 30 V driver on 15 V).
+  - Alternative to 18650 holders: an RC LiPo pack is much smaller (3S 2200 mAh = 106.5 x 35 x
+    21.5 mm, 175 g, ~500 Kč) and gives high current, but has no protection and is charged outside
+    the robot.
+  - Check the *continuous* current of every part in the path, also inside ready-made boards
+    (Waveshare's 3S UPS looks right but its battery output is rated 2 A).
